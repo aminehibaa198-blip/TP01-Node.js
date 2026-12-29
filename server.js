@@ -1,29 +1,12 @@
 const http = require('http');
-const products = [
-    { id: 1, name: 'Ordinateur', price: 5000 },
-    { id: 2, name: 'Souris', price: 100 },
-    { id: 3, name: 'Clavier', price: 250 }
-];
+const app = require('./app');
 
-const server = http.createServer((req, res) => {
-    if (req.url === '/') {
-        res.end('Page accueil');
+const PORT = process.env.PORT || 3000;
 
-    } else if (req.url === '/products') {
-    res.setHeader('Content-Type', 'application/json');
-    res.end(JSON.stringify(products));
+app.set('port', PORT);
 
-    } else if (req.url === '/users') {
-        res.end('Liste des utilisateurs');
-
-    } else {
-        res.statusCode = 404;
-        res.end('Page introuvable');
-    }
-});
-
-const PORT = Number(process.env.PORT || 3000);
+const server = http.createServer(app);
 
 server.listen(PORT, () => {
-    console.log(`Serveur : ${PORT}`);
+    console.log('Serveur démarré sur le port ' + PORT);
 });
